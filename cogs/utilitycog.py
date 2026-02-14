@@ -70,29 +70,32 @@ class UtilityCog(Cog):
                 log(f"Could not reload \"{cog}\": {e}")
         await ctx.reply("Finished reloading extensions.")
 
+
+
     #fix l8r fml
 
-    # @command(name="snapshot")
-    # @commands.has_role("Developer")
-    # async def snapshot_handler(self, ctx: Context, lines: int = 20):
-    #     """
-    #     Shows the last N lines of the bot's command line output/log using the terminal.
-    #     Usage: !snapshot [lines]
-    #     """
-    #     log_file = "ampersbot.log"  # Change if your log file is elsewhere
-    #     try:
-    #         # Linux tail command to get last N lines
-    #         cmd = ["tail", f"-n{lines}", log_file]
-    #         result = subprocess.run(cmd, capture_output=True, text=True)
-    #         output = result.stdout.strip()
-    #         if not output:
-    #             await ctx.send("Log file is empty.")
-    #             return
-    #         if len(output) > 1900:
-    #             output = output[-1900:]
-    #         await ctx.send(f"**Last {lines} log lines:**\n```{output}```")
-    #     except Exception as e:
-    #         await ctx.send(f"Error reading log file: {e}")
+    @command(name="snapshot")
+    @commands.has_role("Developer")
+    async def snapshot_handler(self, ctx: Context, lines: int = 20):
+        """
+        Shows the last N lines of the bot's command line output/log using the terminal.
+        Usage: !snapshot [lines]
+        """
+        log_file = "logs/ampersbot.log"  # Change if your log file is elsewhere
+        try:
+            # Linux tail command to get last N lines
+            cmd = ["tail", "-n", f"{lines}", log_file]
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            output = result.stdout.strip()
+            if not output:
+                await ctx.send("Log file is empty.")
+                return
+            if len(output) > 1900:
+                output = output[-1900:]
+            await ctx.send(f"**Last {lines} log lines:**\n```{output}```")
+        except Exception as e:
+            await ctx.send(f"Error reading log file: {e}")
+
 
     @command(name = "ping")
     async def ping_handler(self, ctx: Context):
