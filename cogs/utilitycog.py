@@ -40,7 +40,7 @@ class UtilityCog(Cog):
         match args.lower():
             case "pull":
                 try:
-                    result = subprocess.run(["git", "pull"], cwd="/opt/ampersbot", capture_output=True, text=True, timeout=30)
+                    result = subprocess.run(["git", "pull"], cwd="/srv/ampersbot", capture_output=True, text=True, timeout=30)
                     output = result.stdout + result.stderr
                     await ctx.reply(f"Git pull output:\n```\n{output[:1800]}```")
                 except Exception as e:
