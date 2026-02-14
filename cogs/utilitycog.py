@@ -71,9 +71,6 @@ class UtilityCog(Cog):
         await ctx.reply("Finished reloading extensions.")
 
 
-
-    #fix l8r fml
-
     @command(name="snapshot")
     @commands.has_role("Developer")
     async def snapshot_handler(self, ctx: Context, lines: int = 20):
@@ -81,7 +78,7 @@ class UtilityCog(Cog):
         Shows the last N lines of the bot's command line output/log using the terminal.
         Usage: !snapshot [lines]
         """
-        log_file = "logs/ampersbot.log"  # Change if your log file is elsewhere
+        log_file = "logs/ampersbot.log"
         try:
             # Linux tail command to get last N lines
             cmd = ["tail", "-n", f"{lines}", log_file]
@@ -103,6 +100,14 @@ class UtilityCog(Cog):
             pong! Simple test to ensure the bot is responsive.
         """
         await ctx.reply("pong!")
+
+    @command(name = "gittest")
+    @commands.has_role("Developer")
+    async def gittest_handler(self, ctx: Context):
+        result = subprocess.run(["git","-T","git@github.com"], capture_output=True, text=True)
+        output = result.stdout.strip()
+        await ctx.reply(output)
+
 
 
     @command(name = "dl")
