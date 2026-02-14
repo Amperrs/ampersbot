@@ -104,8 +104,8 @@ class UtilityCog(Cog):
     @command(name = "gittest")
     @commands.has_role("Developer")
     async def gittest_handler(self, ctx: Context):
-        result = subprocess.run(["git","-T","git@github.com"], capture_output=True, text=True)
-        output = result.stdout.strip()
+        result = subprocess.run(["ssh","-T","git@github.com"], capture_output=True, text=True)
+        output = f"Output: {result.stdout.strip()}"
         await ctx.reply(output)
 
 
