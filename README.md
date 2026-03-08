@@ -8,3 +8,4 @@ Pip packages:
 	discord.py[voice]
 	requests
 	yt_dlp
+	pytz
