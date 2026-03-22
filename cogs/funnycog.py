@@ -16,7 +16,7 @@ def log(message: str, level: int = DEBUG):
     mylogging.log(message, "FunnyCog", level)
 
 
-class FunnyCog(Cog): #funny commands, pets, etc.
+class FunnyCog(Cog):
 
 
     def __init__(self: Cog, bot: Bot):

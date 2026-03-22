@@ -33,9 +33,6 @@ class BattleCog(Cog):
         if opp.id == ctx.author.id:
             await ctx.reply("You cannot battle yourself!")
             return
-        
-        # Author is P1
-        # opp    is P2
 
         killfeed: list[str] = ["","",""]
         hp: list[int] = [100, 100]
